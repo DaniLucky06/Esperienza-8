@@ -1,10 +1,9 @@
-% [params, dParams] = multiMultiFitSinePoly(freqs, path, numPerFreq)
+% [params, dParams] = multiMultiFitSinePoly(freqs, path_, numPerFreq)
 %
 % Iterates over N frequencies in freqs, loads paired oscilloscope traces
 % (V1, V2) from path/<ii> via get_rigol_csv, and fits each channel to a
 % single sinusoid at freqs(ii) (zero polynomial order) via fit_sine_poly.
-% Converts quadrature coefficients (C, S) into amplitude A and phase phi,
-% propagating uncorrelated uncertainties dC and dS into dA and dPhi.
+% Converts quadrature coefficients (C, S) into amplitude A and phase phi.
 %
 % files have to be <name>1 - <name>(numPerFreq*N)
 %
@@ -32,7 +31,7 @@ dParams = zeros(N, 3, 2);
 for ii = 1:N
     subParams = zeros(numPerFreq, 3, 2);
     for kk = 1:numPerFreq
-        filename = strcat(path_, sprintf('%d', (ii-1)*numPerFreq + kk));
+        filename = [path_, sprintf('%d', (ii-1)*numPerFreq + kk)];
         [t, V1, V2] = get_rigol_csv(filename, 'no_talk');
         V = [V1 V2];
         for jj = 1:2
