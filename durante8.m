@@ -17,3 +17,5 @@ bode_plot(f, [mod_H, phi_H]);
 figure;
 plot(f, mod_H, '.');
 
+
+
