@@ -23,7 +23,7 @@ addpath('functions'); % Assicura che MATLAB trovi le funzioni nella sottocartell
 
 f = [1e3, 1800, 3200, 5800, 10500, 19000, 34000, 62000, 110000, 2e5];
 num_per_f = 8;
-path = 'attaccati_giusta\vicini_';
+path = fullfile('attaccati_giusta', 'vicini_');
 
 [params, dParams] = multiMultiFitSinePoly(f, path, num_per_f);
 
